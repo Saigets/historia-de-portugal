@@ -69,17 +69,24 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--mute);font-weight:600}
 td:first-child{font-weight:600;color:var(--blue)}
-.qa{display:grid;gap:10px}
-details{border:1px solid var(--line);border-radius:8px;padding:0 16px;background:var(--bg)}
-summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"+";color:var(--blue);font-weight:700;width:14px;flex:none}
-details[open] summary::before{content:"–"}
-details .ans{padding:0 0 14px 24px}
-.ru{color:var(--mute);font-size:15px}
-.gap{display:inline-flex;align-items:center;gap:4px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--och2);color:var(--ink);border-bottom:2px solid var(--ochre);padding:0 8px;border-radius:4px 4px 0 0;min-height:30px}
-.gap:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.gap.on{background:var(--grn2);border-color:var(--green)}
+.quiz{display:grid;gap:14px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.qq.ok{border-color:var(--green);background:var(--grn2)}
+.qq.bad{border-color:var(--wine);background:var(--wine2)}
+.qq legend{font-weight:700;padding:0;margin-bottom:4px;font-size:16.5px}
+.qq .ru{margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--pale)}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.verdict{font-weight:700;margin-top:8px}
+.verdict.ok{color:var(--green)}
+.verdict.bad{color:var(--wine)}
+.verdict span{font-weight:400;color:var(--ink)}
+.gsel{font:inherit;font-size:16px;font-weight:600;min-height:36px;padding:2px 6px;border-radius:6px;border:1px solid var(--ochre);background:var(--bg);color:var(--ink);max-width:100%}
+.gsel.ok{border-color:var(--green);background:var(--grn2)}
+.gsel.bad{border-color:var(--wine);background:var(--wine2)}
+.gsel:focus-visible,button:focus-visible,.opt input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.score{align-self:center;font-weight:700;font-size:17px}
 .fill{font-size:17px;line-height:2.1}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
@@ -117,7 +124,7 @@ details .ans{padding:0 0 14px 24px}
 </header>
 
 <nav class="nav" aria-label="Разделы">
-<a class="home" href="../index.html#seculo-xviii">← На главную</a><a href="#recap">Вспомним</a><a href="#economy">Экономика</a><a href="#power">Сила короля</a><a href="#school">Образование</a><a href="#society">Общество</a><a href="#words">Словарь</a><a href="#answers">Ответы на вопросы</a><a href="#fill">Заполни пропуски</a><a href="#cards">Проверь себя</a>
+<a class="home" href="../index.html#seculo-xviii">← На главную</a><a href="#recap">Вспомним</a><a href="#economy">Экономика</a><a href="#power">Сила короля</a><a href="#school">Образование</a><a href="#society">Общество</a><a href="#words">Словарь</a><a href="#quiz">Тест</a><a href="#fill">Собери рассказ</a><a href="#cards">Проверь себя</a>
 </nav>
 
 <section class="band sec" id="recap"><div class="wrap two">
@@ -231,20 +238,18 @@ details .ans{padding:0 0 14px 24px}
 </table></div>
 </div></section>
 
-<section class="band sec" id="answers"><div class="wrap">
-<h2>Ответы: «Investiga com as fontes!»</h2>
-<p class="ru">Ответ на португальском — для тетради; ниже перевод.</p>
-<div class="two">
-<div class="qa" id="qa1"><h3>Стр. 33 (F5, F6)</h3></div>
-<div class="qa" id="qa2"><h3>Стр. 35 (F7–F10)</h3></div>
-</div>
+<section class="band sec" id="quiz"><div class="wrap">
+<h2>Тест: «Investiga com as fontes!»</h2>
+<p class="ru">Вопросы учебника со страниц 33 и 35. Выбери ответ в каждом вопросе и нажми «Проверить». Если ошибся, подсказка покажет, в каком источнике искать.</p>
+<div class="quiz" id="quizbox"></div>
+<div class="btns"><button class="btn" id="qcheck" type="button">Проверить</button><button class="btn ghost" id="qreset" type="button">Начать заново</button><span class="score" id="qscore" aria-live="polite"></span></div>
 </div></section>
 
 <section class="band sec" id="fill"><div class="wrap">
-<h2>Tempo de completar e sintetizar!</h2>
-<p class="ru">Сначала подумай сам, потом нажимай на пропуск, чтобы увидеть ответ.</p>
+<h2>Собери рассказ о Помбале</h2>
+<p class="ru">Выбери в каждом пропуске подходящее слово и нажми «Проверить». Текст составлен по теме урока, слова — из учебника.</p>
 <div class="card och fill" id="filltext"></div>
-<div class="btns"><button class="btn" id="showall" type="button">Показать все</button><button class="btn ghost" id="hideall" type="button">Скрыть все</button></div>
+<div class="btns"><button class="btn" id="fcheck" type="button">Проверить</button><button class="btn ghost" id="freset" type="button">Начать заново</button><span class="score" id="fscore" aria-live="polite"></span></div>
 </div></section>
 
 <section class="band" id="cards"><div class="wrap">
@@ -296,25 +301,51 @@ document.getElementById('map').innerHTML=map.map(m=>`<div class="city"><b>${m[0]
 const voc=[['monopólio','монополия','исключительное право добывать и продавать товар в регионе'],['companhia de comércio','торговая компания','объединение купцов с поддержкой государства'],['manufatura','мануфактура','мастерская, где много рабочих делают товар вручную, разделив работу'],['exportações / importações','экспорт / импорт','продажа за границу / покупка из-за границы'],['crise económica','экономический кризис','упадок хозяйства, нехватка денег'],['terramoto','землетрясение','1755 год, Лиссабон'],['plano urbanístico','градостроительный план','план, как строить город'],['burguesia','буржуазия','купцы, торговцы, предприниматели'],['nobreza / clero','знать / духовенство','высшие сословия'],['jesuítas','иезуиты','католический монашеский орден, вёл много школ'],['poder régio','королевская власть','власть короля'],['confisco dos bens','конфискация имущества','отнять имущество в пользу государства'],['escolas menores','начальные школы','чтение, письмо, счёт'],['ensino experimental','опытное обучение','учиться через опыты и практику'],['escravatura / cativas','рабство / порабощённые женщины',''],['cristãos-novos / cristãos-velhos','новые / старые христиане','потомки крещёных евреев / «исконные» христиане'],['mudança','перемена','ключевое понятие темы']];
 document.getElementById('voc').innerHTML=voc.map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('');
 
-const qa=(id,list)=>{document.getElementById(id).insertAdjacentHTML('beforeend',list.map(q=>`<details><summary>${q[0]}</summary><div class="ans"><p><b>${q[1]}</b></p><p class="ru" style="margin:0">${q[2]}</p></div></details>`).join(''))};
-qa('qa1',[
-['1. Que medidas tomou o Marquês de Pombal para resolver a crise económica?','Criou companhias de comércio apoiadas pelo Estado, com o monopólio do comércio em certas regiões (por exemplo, a Companhia do Grão-Pará e Maranhão e a Companhia Geral da Agricultura das Vinhas do Alto Douro), e apoiou a fundação e o desenvolvimento de manufaturas.','Создал торговые компании с монополией и поддержал создание мануфактур, чтобы больше экспортировать и меньше импортировать.'],
-['2. Que privilégio tinham as companhias de comércio?','Tinham o monopólio, isto é, o comércio exclusivo: só a companhia podia enviar e retirar mercadorias daquelas capitanias e dos seus portos.','У них была монополия: только компания могла торговать с этим регионом.'],
-['3. Que manufaturas foram criadas?','Manufaturas de cutelarias, louças, lanifícios, papel, vidros, chapéus, relógios, sabões e seda (por exemplo, a Real Fábrica de Louça do Rato, em Lisboa, e os vidros da Marinha Grande).','Мануфактуры ножей, посуды, шерстяных тканей, бумаги, стекла, шляп, часов, мыла и шёлка.']]);
-qa('qa2',[
-['1. Que sentença teve a família Távora por ser acusada de atentado contra o rei D. José I?','Foi condenada à morte: os seus membros foram executados publicamente e os seus bens foram confiscados.','Приговор — смертная казнь; имущество конфисковали.'],
-['2. Quem está a partir no barco? Porquê?','São os jesuítas. Foram expulsos do reino pelo Marquês de Pombal porque tinham um grande poder, sobretudo no ensino, e eram um obstáculo ao fortalecimento do poder régio.','Это иезуиты: их изгнали, потому что у них было много власти, особенно в обучении, и они мешали власти короля.'],
-['3. Que método de ensino passou a ser praticado com a reforma da Universidade de Coimbra?','O ensino experimental: as aulas de Anatomia passaram a ser práticas, no Teatro Anatómico, e na Química faziam-se experiências num laboratório.','Опытное (экспериментальное) обучение: анатомический театр и химическая лаборатория.'],
-['4. Que medidas inovadoras foram tomadas pelo Marquês de Pombal?','Acabou com o estatuto de escravos para os filhos de cativas nascidos no reino (início do fim da escravatura) e aboliu a distinção entre cristãos-novos e cristãos-velhos.','Начал отмену рабства в королевстве и отменил различие между новыми и старыми христианами.']]);
+/* Quiz on the textbook questions; only the index of the right option is stored */
+const quiz=[
+{q:'1. Que medidas tomou o Marquês de Pombal para resolver a crise económica?',ru:'Какие меры принял Помбал, чтобы справиться с экономическим кризисом?',src:'F5 и F6',a:2,o:['Повысил налоги для крестьян и закрыл порты','Купил товары за границей и отменил торговлю с Бразилией','Создал торговые компании с монополией и поддержал мануфактуры','Передал всю торговлю иезуитам']},
+{q:'2. Que privilégio tinham as companhias de comércio?',ru:'Какая привилегия была у торговых компаний?',src:'F5',a:1,o:['Они не платили никаких налогов','Монополия: только компания могла торговать в своём регионе','Право чеканить собственные монеты','Право назначать министров короля']},
+{q:'3. Que manufaturas foram criadas?',ru:'Какие мануфактуры были созданы?',src:'карте F6',a:3,o:['Только оружейные заводы','Автомобильные и железнодорожные','Только мануфактуры по выпуску сахара','Стекло, бумага, посуда, шерстяные ткани, шёлк, шляпы, часы, мыло, ножи']},
+{q:'4. Que sentença teve a família Távora por ser acusada de atentado contra o rei D. José I?',ru:'Какой приговор получила семья Тавора, обвинённая в покушении на короля?',src:'F7',a:0,o:['Смертная казнь и конфискация имущества','Изгнание в Бразилию','Денежный штраф','Их простили и дали новые титулы']},
+{q:'5. Quem está a partir no barco? Porquê?',ru:'Кто уплывает на корабле и почему?',src:'F8',a:2,o:['Купцы, они везут портвейн в Англию','Король D. José I, он бежит от землетрясения','Иезуиты: их изгнали, потому что у них было много власти, особенно в обучении','Солдаты, они отправляются на войну с Испанией']},
+{q:'6. Que método de ensino passou a ser praticado com a reforma da Universidade de Coimbra?',ru:'Какой метод обучения появился после реформы Коимбрского университета?',src:'F9',a:1,o:['Учить всё наизусть по латинским книгам','Опытное обучение: анатомический театр и химическая лаборатория','Обучение только по переписке','Уроки вели только иезуиты']},
+{q:'7. Que medidas inovadoras foram tomadas pelo Marquês de Pombal?',ru:'Какие новаторские меры принял Помбал?',src:'F10',a:3,o:['Ввёл всеобщие выборы','Отменил королевскую власть','Запретил торговлю с другими странами','Начал отмену рабства и убрал различие между «новыми» и «старыми» христианами']}
+];
+const qbox=document.getElementById('quizbox');
+qbox.innerHTML=quiz.map((x,i)=>`<fieldset class="qq" id="qq${i}"><legend>${x.q}</legend><p class="ru">${x.ru}</p>${x.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${t}</span></label>`).join('')}<div class="verdict" id="qv${i}"></div></fieldset>`).join('');
+document.getElementById('qcheck').addEventListener('click',()=>{
+ let ok=0,done=0;
+ quiz.forEach((x,i)=>{
+  const sel=qbox.querySelector(`input[name="q${i}"]:checked`),box=document.getElementById('qq'+i),v=document.getElementById('qv'+i);
+  box.classList.remove('ok','bad');v.className='verdict';v.textContent='';
+  if(!sel)return;done++;
+  if(+sel.value===x.a){ok++;box.classList.add('ok');v.classList.add('ok');v.textContent='✓ Правильно!'}
+  else{box.classList.add('bad');v.classList.add('bad');v.innerHTML='✗ Пока неверно. <span>Перечитай '+x.src+' и попробуй ещё раз.</span>'}
+ });
+ document.getElementById('qscore').textContent=done<quiz.length?`Правильно ${ok} из ${quiz.length}. Ответь на все вопросы.`:(ok===quiz.length?`Отлично! ${ok} из ${quiz.length} 🎉`:`Правильно ${ok} из ${quiz.length}`);
+});
+document.getElementById('qreset').addEventListener('click',()=>{
+ qbox.querySelectorAll('input').forEach(r=>r.checked=false);
+ qbox.querySelectorAll('.qq').forEach(b=>b.classList.remove('ok','bad'));
+ qbox.querySelectorAll('.verdict').forEach(v=>{v.className='verdict';v.textContent=''});
+ document.getElementById('qscore').textContent='';
+});
 
-const parts=['O início do reinado de ',['A','D. José I'],' foi marcado por um violento terramoto que arrasou a cidade de ',['B','Lisboa'],'. O ministro do rei, e futuro ',['C','Marquês de Pombal'],', foi o responsável pela reconstrução da cidade, aplicando um projeto urbanístico ',['D','inovador'],'. O Terreiro do Paço deu lugar à atual ',['E','Praça do Comércio'],'. Para resolver a crise económica que afetava Portugal, Pombal apoiou a criação e o desenvolvimento de ',['F','manufaturas'],' e criou companhias de comércio. Também impôs reformas sociais: limitou o poder da nobreza e do clero e atribuiu importantes cargos à ',['G','burguesia'],'. Deu início ao processo do fim da ',['H','escravatura'],' no reino e acabou com a distinção entre ',['I','cristãos-novos'],' e cristãos-velhos. No ensino, criou escolas menores, fundou o ',['J','Real Colégio dos Nobres'],' e a Aula do Comércio e reformou a Universidade de Coimbra.'];
+/* Fill-in story written in our own words; gaps are drop-downs over a shared word bank */
+const bank=['D. José I','Lisboa','1755','Praça do Comércio','monopólio','manufaturas','burguesia','jesuítas','Távora','escolas menores','ensino experimental','escravatura','cristãos-novos'];
+const story=['Em ',['1755'],', um grande terramoto destruiu ',['Lisboa'],'. O rei ',['D. José I'],' confiou ao seu ministro, o futuro Marquês de Pombal, a reconstrução da cidade. No lugar do antigo Terreiro do Paço nasceu a ',['Praça do Comércio'],'. Para tirar o país da crise, Pombal criou companhias de comércio, que tinham o ',['monopólio'],' em certas regiões, e apoiou as ',['manufaturas'],'. Para reforçar o poder do rei, castigou a família ',['Távora'],', expulsou os ',['jesuítas'],' e deu cargos importantes à ',['burguesia'],'. No ensino, abriu ',['escolas menores'],' e a Universidade de Coimbra passou a valorizar o ',['ensino experimental'],'. Pombal também começou a acabar com a ',['escravatura'],' no reino e deixou de separar os ',['cristãos-novos'],' dos cristãos-velhos.'];
+const sorted=[...bank].sort((x,y)=>x.localeCompare(y,'pt'));
 const ft=document.getElementById('filltext');
-ft.innerHTML=parts.map(p=>typeof p=='string'?p:`<button type="button" class="gap" data-k="${p[0]}" data-v="${p[1]}" aria-label="Пропуск ${p[0]}">[${p[0]}]</button>`).join('');
-const gaps=[...ft.querySelectorAll('.gap')];
-const set=(g,on)=>{g.classList.toggle('on',on);g.textContent=on?g.dataset.k+': '+g.dataset.v:'['+g.dataset.k+']'};
-gaps.forEach(g=>g.addEventListener('click',()=>set(g,!g.classList.contains('on'))));
-document.getElementById('showall').addEventListener('click',()=>gaps.forEach(g=>set(g,true)));
-document.getElementById('hideall').addEventListener('click',()=>gaps.forEach(g=>set(g,false)));
+let gi=0;
+ft.innerHTML=story.map(p=>typeof p==='string'?p:`<select class="gsel" data-a="${bank.indexOf(p[0])}" aria-label="Пропуск ${++gi}"><option value="">…</option>${sorted.map(w=>`<option value="${bank.indexOf(w)}">${w}</option>`).join('')}</select>`).join('');
+const sels=[...ft.querySelectorAll('.gsel')];
+sels.forEach(s=>s.addEventListener('change',()=>s.classList.remove('ok','bad')));
+document.getElementById('fcheck').addEventListener('click',()=>{
+ let ok=0,done=0;
+ sels.forEach(s=>{s.classList.remove('ok','bad');if(s.value==='')return;done++;if(s.value===s.dataset.a){ok++;s.classList.add('ok')}else s.classList.add('bad')});
+ document.getElementById('fscore').textContent=done<sels.length?`Правильно ${ok} из ${sels.length}. Заполни все пропуски.`:(ok===sels.length?`Отлично! ${ok} из ${sels.length} 🎉`:`Правильно ${ok} из ${sels.length}. Красные пропуски исправь.`);
+});
+document.getElementById('freset').addEventListener('click',()=>{sels.forEach(s=>{s.value='';s.classList.remove('ok','bad')});document.getElementById('fscore').textContent=''});
 
 const cards=[['Когда было землетрясение в Лиссабоне?','1 ноября 1755 года'],['Как звали маркиза де Помбала?','Sebastião José de Carvalho e Melo'],['При каком короле правил Помбал?','D. José I (1750–1777)'],['Что такое монополия?','Исключительное право добывать и продавать товары в определённом регионе'],['Какая компания контролировала портвейн?','Companhia Geral da Agricultura das Vinhas do Alto Douro'],['Где делали стекло?','В Marinha Grande'],['Где делали бумагу?','В Lousã'],['Какая первая керамическая мануфактура Португалии?','Real Fábrica de Louça do Rato, Лиссабон'],['Зачем Помбал создавал мануфактуры?','Чтобы больше производить и экспортировать и меньше импортировать'],['Что случилось с семьёй Тавора?','Обвинены в покушении на короля и казнены в 1759 году, имущество конфисковано'],['Почему изгнали иезуитов?','У них была большая власть, особенно в обучении; они мешали власти короля'],['Для кого была Aula do Comércio?','Для детей буржуазии'],['Для кого был Real Colégio dos Nobres?','Для детей знати'],['Чему учили в escolas menores?','Читать, писать и считать'],['Что изменилось в Коимбрском университете?','Появилось опытное обучение: анатомический театр, лаборатория'],['Какие две новаторские меры по F10?','Начало отмены рабства и конец различия между новыми и старыми христианами'],['Что значит «mudança»?','Перемена: преобразование, прогресс, разрыв или преемственность в обществе, политике, экономике']];
 let ci=0,shown=false;
