@@ -12,6 +12,7 @@ PT.icons = {
   tree:'<path d="M16 3 8 14h4l-6 8h20l-6-8h4z"/><path d="M16 22v7"/>',
   sword:'<path d="M24 4h4v4L13 23l-4-4z"/><path d="m7 17 8 8M9 23l-5 5M5 21l6 6"/>',
   ship:'<path d="M4 22h24l-4 6H8z"/><path d="M16 4v18M16 5c6 3 8 8 8 14h-8M16 7c-5 3-7 7-7 12h7"/>',
+  flame:'<path d="M16 29c-6 0-9-4-9-9 0-6 5-9 6-15 3 3 4 6 4 9 2-1 3-3 3-5 3 3 5 7 5 11 0 5-3 9-9 9z"/><path d="M16 29c-2 0-4-2-4-4 0-3 2-4 3-7 2 2 5 4 5 7 0 2-2 4-4 4z"/>',
   crowns:'<path d="M3 20 2 10l5 4 3-6 3 6 4-4-1 10z"/><path d="M16 26l-1-10 5 4 3-6 3 6 4-4-1 10z" transform="translate(-1 0)"/>',
   key:'<circle cx="10" cy="16" r="6"/><path d="M16 16h13M24 16v5M28 16v4"/>',
   quake:'<path d="M3 16h4l2-6 3 12 3-16 3 18 3-12 2 4h6"/>',
@@ -86,6 +87,10 @@ PT.periods = [
    text:'Португальцы на <b>каравеллах</b> первыми из европейцев отправились вдоль Африки и открыли морской путь в Индию. Инфант <b>D. Henrique</b> организовывал плавания.',
    facts:['<span class="yr">1415</span> — взятие Сеуты','<span class="yr">1419–1427</span> — Мадейра и Азорские острова','<span class="yr">1488</span> — Бартоломеу Диаш огибает мыс Доброй Надежды','<span class="yr">1498</span> — Васко да Гама в Индии','<span class="yr">1500</span> — Педру Алвареш Кабрал в Бразилии'],
    places:['sagres','lisboa','madeira','acores']},
+  {id:'inquisicao', era:'moderna', icon:'flame', y:'1536 – 1821', n:'Инквизиция', pt:'Intolerância religiosa e Inquisição',
+   text:'В 1496–1497 годах король <b>D. Manuel I</b> заставил евреев креститься — так появились <b>«новые христиане»</b>. В 1536 году был создан церковный суд — <b>Инквизиция</b>. Почти три века он преследовал тех, кого считал врагами католической веры.',
+   facts:['<span class="yr">1497</span> — насильственное крещение евреев','<span class="yr">1536</span> — создана Инквизиция','Аутодафе — публичные приговоры, например на Terreiro do Paço','Трибуналы в Lisboa, Coimbra, Évora и Гоа','<span class="yr">1821</span> — Инквизицию упразднили'],
+   places:['lisboa','coimbra','evora'], research:'temas/inquisicao.html'},
   {id:'uniao', era:'moderna', icon:'crowns', y:'1580 – 1640', n:'Иберийская уния', pt:'União Ibérica',
    text:'Король D. Sebastião погиб в Марокко при Алкасер-Кибире (1578), не оставив детей. В 1580 году королём Португалии стал испанский король Филипп II — 60 лет у двух стран был общий король.',
    facts:['<span class="yr">1578</span> — Alcácer Quibir','<span class="yr">1580</span> — Филипп II (Filipe I de Portugal)','Легенда о «себастьянизме» — возвращении короля'],
@@ -137,6 +142,7 @@ PT.geo = [
 /* Research pages: `file` is the page path; empty means the topic is still in progress */
 PT.research = [
   {n:'Как правил маркиз де Помбал', d:'Экономика, власть короля, образование и общество в XVIII веке. Ответы на вопросы учебника, словарь, карточки.', file:'temas/pombal.html', icon:'quake', p:'seculo-xviii'},
+  {n:'Инквизиция и религиозная нетерпимость', d:'Новые христиане, суд Святой службы, аутодафе и кого преследовали. Тест по вопросам учебника, словарь, карточки.', file:'temas/inquisicao.html', icon:'flame', p:'inquisicao'},
   {n:'Следующая тема', d:'Здесь появится новое изыскание. Добавь страницу в папку temas и запись в PT.research.', file:'', icon:'scroll'}
 ];
 

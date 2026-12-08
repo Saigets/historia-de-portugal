@@ -6,102 +6,7 @@
 <title>Маркиз Помбал</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday: study notes for a 6th-grade history lesson (HGP), calm and clear
-   IDEA a Lisbon azulejo panel: cobalt on white, ochre of Pombaline facades, port-wine accent
-   PICTURE a true-scale timeline of Pombal's rule 1750–1777, events coloured by kind of reform
-   COLOUR white ground, cobalt #1a4fa0 dominant, ochre #e3a92b support, wine #9b1d3c accent
-   TYPE Playfair Display (titles) + Golos Text (body, Cyrillic)
-   LAYOUT cobalt band with title + timeline full width; then sections in two columns; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--ink:light-dark(#14213a,#e8edf7);--mute:light-dark(#4d5a73,#a9b4c9);--blue:light-dark(#1a4fa0,#7ea6ec);--deep:light-dark(#163f82,#0f2147);--pale:light-dark(#eef3fc,#14213a);--ochre:light-dark(#b9800f,#e8b649);--och2:light-dark(#fbf1dc,#2a2312);--wine:light-dark(#9b1d3c,#f07a96);--wine2:light-dark(#fbe8ed,#2c1520);--green:light-dark(#2d7a4b,#7fcf9c);--grn2:light-dark(#e6f4ec,#13281c);--line:light-dark(#d5deee,#26355a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5.2vw,52px)}
-h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
-h3{font-size:20px;margin:0 0 6px}
-p{margin:0 0 12px}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Ccircle cx='32' cy='32' r='14'/%3E%3Cpath d='M0 0L64 64M64 0L0 64M32 0v18M32 46v18M0 32h18M46 32h18'/%3E%3Crect x='1' y='1' width='62' height='62'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
-.hero .wrap{position:relative}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:22px}
-.lead{font-size:17px;color:#dfe8fb;margin:0}
-.pt{color:#ffd27a;font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:6px 0 0}
-.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.tl{background:#fff;color:#14213a;border-radius:6px;padding:10px 8px 4px}
-.fig{position:relative;height:262px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.note{font-size:13px;color:#c5d3f0;margin-top:8px}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
-.nav a{flex:none;color:var(--blue);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
-.nav a:hover,.nav a:focus-visible{background:var(--pale);outline:none}
-.nav a.home{background:var(--blue);color:#fff;margin-right:8px}
-.nav a.home:hover,.nav a.home:focus-visible{background:var(--deep);color:#fff}
-.crumb{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin-bottom:18px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
-.crumb:hover,.crumb:focus-visible{background:rgba(255,255,255,.26);outline:none}
-.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
-.sec{border-bottom:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
-.card{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:var(--bg)}
-.tint{background:var(--pale);border-color:transparent}
-.och{background:var(--och2);border-color:transparent}
-.wn{background:var(--wine2);border-color:transparent}
-.gr{background:var(--grn2);border-color:transparent}
-.kicker{font-weight:700;color:var(--blue);font-size:15px;margin-bottom:4px}
-ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:6px}
-.src{font-size:14px;color:var(--mute);border-left:3px solid var(--ochre);padding:6px 0 6px 12px;margin:10px 0 0}
-.yr{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
-.steps{display:grid;gap:14px}
-.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
-.step .yr{font-family:"Playfair Display",serif;font-size:24px;color:var(--wine);line-height:1.1}
-.map{display:grid;gap:8px}
-.city{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:6px;background:var(--pale)}
-.city b{font-weight:700}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13.5px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:600}
-td:first-child{font-weight:600;color:var(--blue)}
-.quiz{display:grid;gap:14px}
-.qq{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
-.qq.ok{border-color:var(--green);background:var(--grn2)}
-.qq.bad{border-color:var(--wine);background:var(--wine2)}
-.qq legend{font-weight:700;padding:0;margin-bottom:4px;font-size:16.5px}
-.qq .ru{margin:0 0 10px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px}
-.opt:hover{background:var(--pale)}
-.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
-.verdict{font-weight:700;margin-top:8px}
-.verdict.ok{color:var(--green)}
-.verdict.bad{color:var(--wine)}
-.verdict span{font-weight:400;color:var(--ink)}
-.gsel{font:inherit;font-size:16px;font-weight:600;min-height:36px;padding:2px 6px;border-radius:6px;border:1px solid var(--ochre);background:var(--bg);color:var(--ink);max-width:100%}
-.gsel.ok{border-color:var(--green);background:var(--grn2)}
-.gsel.bad{border-color:var(--wine);background:var(--wine2)}
-.gsel:focus-visible,button:focus-visible,.opt input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.score{align-self:center;font-weight:700;font-size:17px}
-.fill{font-size:17px;line-height:2.1}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--blue)}
-.flash{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.fc{min-height:170px;border-radius:10px;background:var(--deep);color:#fff;padding:22px;display:grid;align-content:center;gap:10px;cursor:pointer;border:0;font:inherit;text-align:left}
-.fc .q{font-family:"Playfair Display",serif;font-size:clamp(20px,2.6vw,26px);line-height:1.2}
-.fc .a{color:#ffd27a;font-size:17px}
-.fc small{color:#b8c8ea;font-size:13px}
-.cnt{color:var(--mute);font-size:14px;align-self:center}
-.foot{font-size:14px;color:var(--mute)}
-@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.city{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:56px minmax(0,1fr)}.step .yr{font-size:20px}table{font-size:13.5px}th,td{padding:7px 5px}.fig{height:560px}}
-@media(prefers-reduced-motion:no-preference){.fc{transition:transform .25s}.fc:active{transform:scale(.98)}}
-</style>
+<link rel="stylesheet" href="../css/tema.css">
 </head>
 <body>
 
@@ -115,7 +20,7 @@ td:first-child{font-weight:600;color:var(--blue)}
 </div>
 <div>
 <p class="lead">Главный министр короля <b>D. José I</b> с 1750 по 1777 год. Восстановил Лиссабон после землетрясения, оживил экономику, усилил власть короля и обновил образование.</p>
-<div class="legend"><span style="--c:#1a4fa0">Лиссабон и власть</span><span style="--c:#c98c12">Экономика</span><span style="--c:#9b1d3c">Сила короля</span><span style="--c:#2d7a4b">Образование и общество</span></div>
+<div class="legend" id="legend"></div>
 </div>
 </div>
 <div class="tl"><div class="fig" id="tlfig"><svg id="tl" role="img" aria-label="Линия времени правления Помбала 1750–1777"></svg></div></div>
@@ -263,46 +168,15 @@ td:first-child{font-weight:600;color:var(--blue)}
 </div></section>
 
 <script>
-{
-const C={city:'#1a4fa0',eco:'#c98c12',king:'#9b1d3c',edu:'#2d7a4b'};
-const ev=[
+window.TEMA={
+cats:{city:['#1a4fa0','Лиссабон и власть'],eco:['#c98c12','Экономика'],king:['#9b1d3c','Сила короля'],edu:['#2d7a4b','Образование и общество']},
+tl:{from:1750,to:1777,major:5,minor:1,labelEnd:true,events:[
 [1750,'Помбал — министр','city'],[1755,'Землетрясение','city'],[1755.4,'Компания Grão-Pará','eco'],[1756,'Компания Alto Douro','eco'],
 [1758.7,'Покушение на короля','king'],[1759,'Казнь Тавора','king'],[1759.4,'Изгнание иезуитов','king'],[1759.7,'Aula do Comércio','edu'],
 [1761,'Colégio dos Nobres','edu'],[1761.5,'Рабов в Португалии освобождают','edu'],[1767,'Фабрика Rato','eco'],[1769,'Титул маркиза','city'],
-[1772,'Реформа Коимбры, escolas menores','edu'],[1773,'Конец деления христиан','edu'],[1777,'Смерть D. José I','city']];
-const s=document.getElementById('tl'),box=document.getElementById('tlfig');
-const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const draw=()=>{
- const W=s.clientWidth,H=s.clientHeight;let o='';
- if(W<560){
-  const t=24,b=H-16,y=v=>t+(v-1750)/27*(b-t),x=64;
-  o+=`<line x1="${x}" y1="${t}" x2="${x}" y2="${b}" stroke="#c9d4ea" stroke-width="3"/>`;
-  for(let v=1750;v<=1775;v+=5)o+=`<text x="${x-14}" y="${y(v)+5}" text-anchor="end" font-size="14" font-weight="700" fill="#14213a">${v}</text>`;
-  let last=-99;ev.forEach(e=>{const yy=y(e[0]);const ly=Math.max(yy,last+21);last=ly;
-   o+=`<circle cx="${x}" cy="${yy}" r="6" fill="${C[e[2]]}"/><path d="M${x+7} ${yy}L${x+20} ${ly}" stroke="#c9d4ea"/><text x="${x+24}" y="${ly+5}" font-size="13.5" fill="#14213a">${esc(e[1])}</text>`});
-  s.innerHTML=o;return}
- const l=24,r=W-24,ax=H-34,x=v=>l+(v-1750)/27*(r-l);
- o+=`<line x1="${l}" y1="${ax}" x2="${r}" y2="${ax}" stroke="#c9d4ea" stroke-width="3"/>`;
- for(let v=1750;v<=1777;v++){const big=v%5==0;o+=`<line x1="${x(v)}" y1="${ax-(big?7:3)}" x2="${x(v)}" y2="${ax+(big?7:3)}" stroke="#9fb0d0"/>`;if(big||v==1777)o+=`<text x="${x(v)}" y="${ax+26}" text-anchor="middle" font-size="14" font-weight="700" fill="#14213a">${v}</text>`}
- const lanes=[],lh=27;
- ev.forEach(e=>{const px=x(e[0]),w=e[1].length*7.6+18;let i=0;
-  let lx=px;if(lx+w>r)lx=r-w;
-  while(lanes[i]!==undefined&&lanes[i]>lx-8)i++;lanes[i]=lx+w;e.lane=i;e.lx=lx;e.w=w});
- const n=lanes.length,step=Math.min(lh,(ax-24)/n);
- ev.forEach(e=>{const px=x(e[0]),ly=ax-20-(e.lane+.5)*step;
-  o+=`<line x1="${px}" y1="${ax}" x2="${px}" y2="${ly}" stroke="${C[e[2]]}" stroke-opacity=".45"/><circle cx="${px}" cy="${ax}" r="6" fill="${C[e[2]]}" stroke="#fff" stroke-width="2"/>`;
-  o+=`<rect x="${e.lx}" y="${ly-11}" width="${e.w}" height="22" rx="11" fill="${C[e[2]]}"/><text x="${e.lx+8}" y="${ly+4.5}" font-size="13" font-weight="600" fill="#fff">${esc(e[1])}</text>`});
- s.innerHTML=o};
-const ro=new ResizeObserver(draw);ro.observe(box);
-
-const map=[['Guimarães','ножи (cutelarias)'],['Porto','посуда (louças)'],['Covilhã','шерстяные ткани (lanifícios)'],['Lousã','бумага (papel)'],['Marinha Grande','стекло (vidros)'],['Portalegre','шерстяные ткани (lanifícios)'],['Lisboa','посуда (louças)|шёлк (seda)|шляпы (chapéus)|часы (relógios)|мыло (sabões)']];
-document.getElementById('map').innerHTML=map.map(m=>`<div class="city"><b>${m[0]}</b><div class="tags">${m[1].split('|').map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
-
-const voc=[['monopólio','монополия','исключительное право добывать и продавать товар в регионе'],['companhia de comércio','торговая компания','объединение купцов с поддержкой государства'],['manufatura','мануфактура','мастерская, где много рабочих делают товар вручную, разделив работу'],['exportações / importações','экспорт / импорт','продажа за границу / покупка из-за границы'],['crise económica','экономический кризис','упадок хозяйства, нехватка денег'],['terramoto','землетрясение','1755 год, Лиссабон'],['plano urbanístico','градостроительный план','план, как строить город'],['burguesia','буржуазия','купцы, торговцы, предприниматели'],['nobreza / clero','знать / духовенство','высшие сословия'],['jesuítas','иезуиты','католический монашеский орден, вёл много школ'],['poder régio','королевская власть','власть короля'],['confisco dos bens','конфискация имущества','отнять имущество в пользу государства'],['escolas menores','начальные школы','чтение, письмо, счёт'],['ensino experimental','опытное обучение','учиться через опыты и практику'],['escravatura / cativas','рабство / порабощённые женщины',''],['cristãos-novos / cristãos-velhos','новые / старые христиане','потомки крещёных евреев / «исконные» христиане'],['mudança','перемена','ключевое понятие темы']];
-document.getElementById('voc').innerHTML=voc.map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('');
-
-/* Quiz on the textbook questions; only the index of the right option is stored */
-const quiz=[
+[1772,'Реформа Коимбры, escolas menores','edu'],[1773,'Конец деления христиан','edu'],[1777,'Смерть D. José I','city']]},
+voc:[['monopólio','монополия','исключительное право добывать и продавать товар в регионе'],['companhia de comércio','торговая компания','объединение купцов с поддержкой государства'],['manufatura','мануфактура','мастерская, где много рабочих делают товар вручную, разделив работу'],['exportações / importações','экспорт / импорт','продажа за границу / покупка из-за границы'],['crise económica','экономический кризис','упадок хозяйства, нехватка денег'],['terramoto','землетрясение','1755 год, Лиссабон'],['plano urbanístico','градостроительный план','план, как строить город'],['burguesia','буржуазия','купцы, торговцы, предприниматели'],['nobreza / clero','знать / духовенство','высшие сословия'],['jesuítas','иезуиты','католический монашеский орден, вёл много школ'],['poder régio','королевская власть','власть короля'],['confisco dos bens','конфискация имущества','отнять имущество в пользу государства'],['escolas menores','начальные школы','чтение, письмо, счёт'],['ensino experimental','опытное обучение','учиться через опыты и практику'],['escravatura / cativas','рабство / порабощённые женщины',''],['cristãos-novos / cristãos-velhos','новые / старые христиане','потомки крещёных евреев / «исконные» христиане'],['mudança','перемена','ключевое понятие темы']],
+quiz:[
 {q:'1. Que medidas tomou o Marquês de Pombal para resolver a crise económica?',ru:'Какие меры принял Помбал, чтобы справиться с экономическим кризисом?',src:'F5 и F6',a:2,o:['Повысил налоги для крестьян и закрыл порты','Купил товары за границей и отменил торговлю с Бразилией','Создал торговые компании с монополией и поддержал мануфактуры','Передал всю торговлю иезуитам']},
 {q:'2. Que privilégio tinham as companhias de comércio?',ru:'Какая привилегия была у торговых компаний?',src:'F5',a:1,o:['Они не платили никаких налогов','Монополия: только компания могла торговать в своём регионе','Право чеканить собственные монеты','Право назначать министров короля']},
 {q:'3. Que manufaturas foram criadas?',ru:'Какие мануфактуры были созданы?',src:'карте F6',a:3,o:['Только оружейные заводы','Автомобильные и железнодорожные','Только мануфактуры по выпуску сахара','Стекло, бумага, посуда, шерстяные ткани, шёлк, шляпы, часы, мыло, ножи']},
@@ -310,53 +184,18 @@ const quiz=[
 {q:'5. Quem está a partir no barco? Porquê?',ru:'Кто уплывает на корабле и почему?',src:'F8',a:2,o:['Купцы, они везут портвейн в Англию','Король D. José I, он бежит от землетрясения','Иезуиты: их изгнали, потому что у них было много власти, особенно в обучении','Солдаты, они отправляются на войну с Испанией']},
 {q:'6. Que método de ensino passou a ser praticado com a reforma da Universidade de Coimbra?',ru:'Какой метод обучения появился после реформы Коимбрского университета?',src:'F9',a:1,o:['Учить всё наизусть по латинским книгам','Опытное обучение: анатомический театр и химическая лаборатория','Обучение только по переписке','Уроки вели только иезуиты']},
 {q:'7. Que medidas inovadoras foram tomadas pelo Marquês de Pombal?',ru:'Какие новаторские меры принял Помбал?',src:'F10',a:3,o:['Ввёл всеобщие выборы','Отменил королевскую власть','Запретил торговлю с другими странами','Начал отмену рабства и убрал различие между «новыми» и «старыми» христианами']}
-];
-const qbox=document.getElementById('quizbox');
-qbox.innerHTML=quiz.map((x,i)=>`<fieldset class="qq" id="qq${i}"><legend>${x.q}</legend><p class="ru">${x.ru}</p>${x.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${t}</span></label>`).join('')}<div class="verdict" id="qv${i}"></div></fieldset>`).join('');
-document.getElementById('qcheck').addEventListener('click',()=>{
- let ok=0,done=0;
- quiz.forEach((x,i)=>{
-  const sel=qbox.querySelector(`input[name="q${i}"]:checked`),box=document.getElementById('qq'+i),v=document.getElementById('qv'+i);
-  box.classList.remove('ok','bad');v.className='verdict';v.textContent='';
-  if(!sel)return;done++;
-  if(+sel.value===x.a){ok++;box.classList.add('ok');v.classList.add('ok');v.textContent='✓ Правильно!'}
-  else{box.classList.add('bad');v.classList.add('bad');v.innerHTML='✗ Пока неверно. <span>Перечитай '+x.src+' и попробуй ещё раз.</span>'}
- });
- document.getElementById('qscore').textContent=done<quiz.length?`Правильно ${ok} из ${quiz.length}. Ответь на все вопросы.`:(ok===quiz.length?`Отлично! ${ok} из ${quiz.length} 🎉`:`Правильно ${ok} из ${quiz.length}`);
-});
-document.getElementById('qreset').addEventListener('click',()=>{
- qbox.querySelectorAll('input').forEach(r=>r.checked=false);
- qbox.querySelectorAll('.qq').forEach(b=>b.classList.remove('ok','bad'));
- qbox.querySelectorAll('.verdict').forEach(v=>{v.className='verdict';v.textContent=''});
- document.getElementById('qscore').textContent='';
-});
-
-/* Fill-in story written in our own words; gaps are drop-downs over a shared word bank */
-const bank=['D. José I','Lisboa','1755','Praça do Comércio','monopólio','manufaturas','burguesia','jesuítas','Távora','escolas menores','ensino experimental','escravatura','cristãos-novos'];
-const story=['Em ',['1755'],', um grande terramoto destruiu ',['Lisboa'],'. O rei ',['D. José I'],' confiou ao seu ministro, o futuro Marquês de Pombal, a reconstrução da cidade. No lugar do antigo Terreiro do Paço nasceu a ',['Praça do Comércio'],'. Para tirar o país da crise, Pombal criou companhias de comércio, que tinham o ',['monopólio'],' em certas regiões, e apoiou as ',['manufaturas'],'. Para reforçar o poder do rei, castigou a família ',['Távora'],', expulsou os ',['jesuítas'],' e deu cargos importantes à ',['burguesia'],'. No ensino, abriu ',['escolas menores'],' e a Universidade de Coimbra passou a valorizar o ',['ensino experimental'],'. Pombal também começou a acabar com a ',['escravatura'],' no reino e deixou de separar os ',['cristãos-novos'],' dos cristãos-velhos.'];
-const sorted=[...bank].sort((x,y)=>x.localeCompare(y,'pt'));
-const ft=document.getElementById('filltext');
-let gi=0;
-ft.innerHTML=story.map(p=>typeof p==='string'?p:`<select class="gsel" data-a="${bank.indexOf(p[0])}" aria-label="Пропуск ${++gi}"><option value="">…</option>${sorted.map(w=>`<option value="${bank.indexOf(w)}">${w}</option>`).join('')}</select>`).join('');
-const sels=[...ft.querySelectorAll('.gsel')];
-sels.forEach(s=>s.addEventListener('change',()=>s.classList.remove('ok','bad')));
-document.getElementById('fcheck').addEventListener('click',()=>{
- let ok=0,done=0;
- sels.forEach(s=>{s.classList.remove('ok','bad');if(s.value==='')return;done++;if(s.value===s.dataset.a){ok++;s.classList.add('ok')}else s.classList.add('bad')});
- document.getElementById('fscore').textContent=done<sels.length?`Правильно ${ok} из ${sels.length}. Заполни все пропуски.`:(ok===sels.length?`Отлично! ${ok} из ${sels.length} 🎉`:`Правильно ${ok} из ${sels.length}. Красные пропуски исправь.`);
-});
-document.getElementById('freset').addEventListener('click',()=>{sels.forEach(s=>{s.value='';s.classList.remove('ok','bad')});document.getElementById('fscore').textContent=''});
-
-const cards=[['Когда было землетрясение в Лиссабоне?','1 ноября 1755 года'],['Как звали маркиза де Помбала?','Sebastião José de Carvalho e Melo'],['При каком короле правил Помбал?','D. José I (1750–1777)'],['Что такое монополия?','Исключительное право добывать и продавать товары в определённом регионе'],['Какая компания контролировала портвейн?','Companhia Geral da Agricultura das Vinhas do Alto Douro'],['Где делали стекло?','В Marinha Grande'],['Где делали бумагу?','В Lousã'],['Какая первая керамическая мануфактура Португалии?','Real Fábrica de Louça do Rato, Лиссабон'],['Зачем Помбал создавал мануфактуры?','Чтобы больше производить и экспортировать и меньше импортировать'],['Что случилось с семьёй Тавора?','Обвинены в покушении на короля и казнены в 1759 году, имущество конфисковано'],['Почему изгнали иезуитов?','У них была большая власть, особенно в обучении; они мешали власти короля'],['Для кого была Aula do Comércio?','Для детей буржуазии'],['Для кого был Real Colégio dos Nobres?','Для детей знати'],['Чему учили в escolas menores?','Читать, писать и считать'],['Что изменилось в Коимбрском университете?','Появилось опытное обучение: анатомический театр, лаборатория'],['Какие две новаторские меры по F10?','Начало отмены рабства и конец различия между новыми и старыми христианами'],['Что значит «mudança»?','Перемена: преобразование, прогресс, разрыв или преемственность в обществе, политике, экономике']];
-let ci=0,shown=false;
-const q=document.getElementById('fcq'),a=document.getElementById('fca'),n=document.getElementById('fcn');
-const show=()=>{n.textContent=`Карточка ${ci+1} из ${cards.length}`;q.textContent=cards[ci][0];a.textContent=shown?cards[ci][1]:'Нажми, чтобы увидеть ответ'};
-const go=d=>{ci=(ci+d+cards.length)%cards.length;shown=false;show()};
-document.getElementById('fc').addEventListener('click',()=>{shown=!shown;show()});
-document.getElementById('next').addEventListener('click',()=>go(1));
-document.getElementById('prev').addEventListener('click',()=>go(-1));
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
-show();
+],
+bank:['D. José I','Lisboa','1755','Praça do Comércio','monopólio','manufaturas','burguesia','jesuítas','Távora','escolas menores','ensino experimental','escravatura','cristãos-novos'],
+story:['Em ',['1755'],', um grande terramoto destruiu ',['Lisboa'],'. O rei ',['D. José I'],' confiou ao seu ministro, o futuro Marquês de Pombal, a reconstrução da cidade. No lugar do antigo Terreiro do Paço nasceu a ',['Praça do Comércio'],'. Para tirar o país da crise, Pombal criou companhias de comércio, que tinham o ',['monopólio'],' em certas regiões, e apoiou as ',['manufaturas'],'. Para reforçar o poder do rei, castigou a família ',['Távora'],', expulsou os ',['jesuítas'],' e deu cargos importantes à ',['burguesia'],'. No ensino, abriu ',['escolas menores'],' e a Universidade de Coimbra passou a valorizar o ',['ensino experimental'],'. Pombal também começou a acabar com a ',['escravatura'],' no reino e deixou de separar os ',['cristãos-novos'],' dos cristãos-velhos.'],
+cards:[['Когда было землетрясение в Лиссабоне?','1 ноября 1755 года'],['Как звали маркиза де Помбала?','Sebastião José de Carvalho e Melo'],['При каком короле правил Помбал?','D. José I (1750–1777)'],['Что такое монополия?','Исключительное право добывать и продавать товары в определённом регионе'],['Какая компания контролировала портвейн?','Companhia Geral da Agricultura das Vinhas do Alto Douro'],['Где делали стекло?','В Marinha Grande'],['Где делали бумагу?','В Lousã'],['Какая первая керамическая мануфактура Португалии?','Real Fábrica de Louça do Rato, Лиссабон'],['Зачем Помбал создавал мануфактуры?','Чтобы больше производить и экспортировать и меньше импортировать'],['Что случилось с семьёй Тавора?','Обвинены в покушении на короля и казнены в 1759 году, имущество конфисковано'],['Почему изгнали иезуитов?','У них была большая власть, особенно в обучении; они мешали власти короля'],['Для кого была Aula do Comércio?','Для детей буржуазии'],['Для кого был Real Colégio dos Nobres?','Для детей знати'],['Чему учили в escolas menores?','Читать, писать и считать'],['Что изменилось в Коимбрском университете?','Появилось опытное обучение: анатомический театр, лаборатория'],['Какие две новаторские меры по F10?','Начало отмены рабства и конец различия между новыми и старыми христианами'],['Что значит «mudança»?','Перемена: преобразование, прогресс, разрыв или преемственность в обществе, политике, экономике']]
+};
+</script>
+<script src="../js/tema.js"></script>
+<script>
+{
+/* Manufactures from map F6, north to south */
+const map=[['Guimarães','ножи (cutelarias)'],['Porto','посуда (louças)'],['Covilhã','шерстяные ткани (lanifícios)'],['Lousã','бумага (papel)'],['Marinha Grande','стекло (vidros)'],['Portalegre','шерстяные ткани (lanifícios)'],['Lisboa','посуда (louças)|шёлк (seda)|шляпы (chapéus)|часы (relógios)|мыло (sabões)']];
+document.getElementById('map').innerHTML=map.map(m=>`<div class="city"><b>${m[0]}</b><div class="tags">${m[1].split('|').map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
 }
 </script>
 </body>
