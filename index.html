@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>История Португалии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<header class="hero band">
+<div class="wrap top">
+<div>
+<h1>История Португалии</h1>
+<p class="lead">От наскальных рисунков долины Коа до вступления в Европейское сообщество. Выбери эпоху на линии времени — на карте загорятся места, где всё происходило.</p>
+</div>
+<p class="lead small">Проект по предмету HGP (História e Geografia de Portugal), 5–6 класс. Темы с отдельным изысканием отмечены жёлтой звездой.</p>
+</div>
+</header>
+
+<nav class="tlnav" aria-label="Линия времени">
+<div class="tlbar">
+<button class="arr" id="tlprev" type="button" aria-label="Предыдущая эпоха">←</button>
+<div class="track" id="track" role="tablist"></div>
+<button class="arr" id="tlnext" type="button" aria-label="Следующая эпоха">→</button>
+</div>
+<div class="eras" id="eras"></div>
+</nav>
+
+<main class="band">
+<div class="wrap stage">
+<article class="detail" id="detail" aria-live="polite"></article>
+<figure class="mapbox">
+<div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Схема карты Португалии"></svg></div>
+<figcaption class="cap">Схема материковой Португалии; острова показаны во врезках. Синие линии — главные реки.</figcaption>
+</figure>
+</div>
+</main>
+
+<section class="band geo" id="geografia">
+<div class="wrap">
+<h2>География в двух словах</h2>
+<div class="cards" id="geo"></div>
+</div>
+</section>
+
+<section class="band" id="temas">
+<div class="wrap">
+<h2>Изыскания</h2>
+<div class="cards" id="research"></div>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">Учебный проект. Даты и факты — по учебнику HGP 6 (Areal Editores) и общеизвестной истории Португалии. Карта схематичная, не для точных измерений.</div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
